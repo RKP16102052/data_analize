@@ -1,0 +1,9 @@
+zone_id,zone_name,zone_type,x_km,y_km
+Z04,Деловой квартал, BUSINESS ,2.60,3.80
+Z08,Набережная,leisure,4.80,0.00
+Z06,Городской парк,leisure,4.80,4.00
+ z03 ,Восточный жилой район,residential,5.00,2.00
+Z01,Центр, MIXED ,2.50,2.00
+Z07,Вокзал, TRANSPORT ,2.40,0.00
+Z02,  Западный жилой район ,residential,0.00,2.00
+Z05,  Университет ,university,0.80,4.00

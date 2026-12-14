@@ -1,0 +1,19 @@
+table,issue,affected,decision
+zones,"регистр и пробелы в zone_id, регистр в zone_type",4,привели к верхнему регистру zone_id и нижнему zone_type; правило источника: регистр и пробелы не значимы
+zone_hour,"повторы ключа (hour, zone_id): полные копии и пересчитанные версии",120,оставили версию с максимальным record_updated_at; сетка стала полной: 2688 часов × 8 зон
+zone_hour,available_scooters_start = 999 (вероятный код неизвестного),8,"заменили на NaN, флаг flag_avail_unknown"
+zone_hour,пропуск available_scooters_start,32,"оставили NaN: неизвестно, а не ноль"
+zone_hour,empty_minutes > 60 (все = 75),12,"заменили на NaN, флаг flag_empty_invalid"
+zone_hour,пропущен experiment_group,16,"взяли режим из других часов тех же суток (назначение одно на город и сутки), флаг flag_group_imputed"
+zone_hour,пропущен price_per_minute,24,"восстановили как base_price × множитель режима с ROUND_HALF_UP, флаг flag_price_imputed"
+weather,невозможное значение temperature_c,2,заменили на NaN
+weather,невозможное значение precipitation_mm,2,заменили на NaN
+weather,невозможное значение wind_m_s,2,заменили на NaN
+weather,полные копии строк,12,удалили: повтор той же записи
+weather,отсутствуют часы (15.07 13:00-15:00),3,"добавили строки с NaN, без интерполяции"
+trips,"полные копии строк (один trip_id, все поля совпадают)",420,удалили; повторов trip_id с различающимися полями нет
+trips,регистр и пробелы в origin_zone_id,240,нормализовали как в справочнике
+trips,регистр и пробелы в destination_zone_id,180,нормализовали как в справочнике
+trips,выручка в 100 раз больше правила,24,"разделили на 100 (совпало с пересчётом), revenue_source=source_corrected"
+trips,выручка с обратным знаком,24,сменили знак (совпало с пересчётом)
+trips,пропущена revenue_rub,160,"оставили revenue_clean_rub = NaN, а revenue_final_rub восстановили по правилу тарифа; различать по revenue_source"
